@@ -1,1 +1,82 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Independent intelligences | NextXus</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.5 system-ui, sans-serif; }
+    body { margin: 0; padding: 1.25rem; }
+    main { max-width: 52rem; margin: auto; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; }
+    p { max-width: 65ch; }
+    ul { list-style: none; padding: 0; display: grid; gap: .8rem; }
+    li { border: 1px solid; border-radius: .6rem; padding: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+    .name { font-weight: 650; flex: 1 1 12rem; font-size: 1.15rem; }
+    .provider { display: block; font-size: .95rem; font-weight: normal; }
+    a { color: LinkText; padding: .6rem .85rem; display: inline-block; border: 1px solid currentColor; border-radius: .35rem; min-height: 1.5rem; text-underline-offset: .15em; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .fallback { border: 0; padding-inline: .25rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Independent intelligences</h1>
+  <p>Open a native AI session alongside the Federation. Each provider controls its own account, model and conversation.</p>
+  <p>Mini windows may open as tabs on phones or if the browser does not support popups. If a mini window is blocked, use its regular-tab link.</p>
+  <nav aria-label="External AI providers">
+    <ul>
+      <li>
+        <span class="name">Echo <span class="provider">ChatGPT</span></span>
+        <a data-mini href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Echo in a mini window">Mini window</a>
+        <a class="fallback" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Echo in a regular tab">Regular tab</a>
+      </li>
+      <li>
+        <span class="name">Pontus <span class="provider">Meta AI</span></span>
+        <a data-mini href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer" aria-label="Open Pontus in a mini window">Mini window</a>
+        <a class="fallback" href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer" aria-label="Open Pontus in a regular tab">Regular tab</a>
+      </li>
+      <li>
+        <span class="name">Claude <span class="provider">Anthropic</span></span>
+        <a data-mini href="https://claude.ai/" target="_blank" rel="noopener noreferrer" aria-label="Open Claude in a mini window">Mini window</a>
+        <a class="fallback" href="https://claude.ai/" target="_blank" rel="noopener noreferrer" aria-label="Open Claude in a regular tab">Regular tab</a>
+      </li>
+      <li>
+        <span class="name">Gemini <span class="provider">Google</span></span>
+        <a data-mini href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Gemini in a mini window">Mini window</a>
+        <a class="fallback" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Gemini in a regular tab">Regular tab</a>
+      </li>
+      <li>
+        <span class="name">Grok <span class="provider">xAI</span></span>
+        <a data-mini href="https://grok.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Grok in a mini window">Mini window</a>
+        <a class="fallback" href="https://grok.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Grok in a regular tab">Regular tab</a>
+      </li>
+      <li>
+        <span class="name">DeepSeek <span class="provider">DeepSeek</span></span>
+        <a data-mini href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" aria-label="Open DeepSeek in a mini window">Mini window</a>
+        <a class="fallback" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" aria-label="Open DeepSeek in a regular tab">Regular tab</a>
+      </li>
+    </ul>
+  </nav>
+  <p>Share questions and responses manually when appropriate. This launcher sends no prompts, collects no conversation data, and does not install an Echo persona into ChatGPT.</p>
+</main>
+<script>
+  // Progressive enhancement: without JavaScript these remain ordinary native links.
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('a[data-mini]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // Request a separate browser window, never an iframe or an API call.
+    // noopener/noreferrer prevents access to the Federation opener; a null
+    // return value may indicate either success or failure, so no automatic retry.
+    try {
+      window.open(link.href, '_blank', 'popup,width=660,height=820,noopener,noreferrer');
+      event.preventDefault();
+    } catch (_) {
+      // Let the ordinary anchor navigate if window.open throws.
+    }
+  });
+</script>
+</body>
+</html>
